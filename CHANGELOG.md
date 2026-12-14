@@ -8,10 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- Zstandard compression on OTP 28+ now loads the native `:zstd` module before
-  it checks for it. In interactive code loading (`mix test`, `iex -S mix`)
-  the module was not loaded yet, so Kayrock used `:ezstd` and raised when
-  `:ezstd` was not installed.
+- Zstandard compression on OTP 28+ now uses the native `:zstd` module in
+  interactive code loading (`mix test`, `iex -S mix`). Kayrock did not find the
+  module there, so it used `:ezstd` and raised when `:ezstd` was not installed.
+  Kayrock now selects the Zstandard backend at compile time.
 
 ## [1.1.0] - 2026-11-07
 

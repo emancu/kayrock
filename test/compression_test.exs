@@ -63,12 +63,6 @@ defmodule Kayrock.CompressionTest do
   end
 
   describe "zstd" do
-    setup do
-      # this will try to load but not fail if it's not present pre-28
-      Code.ensure_loaded(:zstd)
-      :ok
-    end
-
     test "compress/decompress" do
       if_available :zstd do
         {compressed, 4} = Compression.compress(:zstd, @test_data)
@@ -86,13 +80,14 @@ defmodule Kayrock.CompressionTest do
   end
 
   describe "zstd stdlib detection" do
-    test "available?/0 loads the OTP :zstd module when it is not loaded yet" do
+    test "uses the OTP :zstd module when it is not loaded yet" do
       if :code.which(:zstd) != :non_existing do
         :code.delete(:zstd)
         :code.purge(:zstd)
 
-        assert Kayrock.Compression.Zstd.available?()
+        compressed = Kayrock.Compression.Zstd.compress(@test_data)
         assert {:file, _} = :code.is_loaded(:zstd)
+        assert Kayrock.Compression.Zstd.decompress(compressed) == @test_data
       end
     end
   end
